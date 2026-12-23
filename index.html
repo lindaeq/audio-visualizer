@@ -1,16 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Audio Visualizer</title>
+  <meta charset="UTF-8">
+  <title>Linda's Audio Visualizer</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #1b062b 0%, #07010d 100%);
+      color: #ffd6eb;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .visualizer-wrapper {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ff85c2;
+    }
+
+    .status-badge {
+      background: #ff0088;
+      color: #140521;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      background: radial-gradient(circle at 50% 50%, #190429 0%, #090110 88%);
+      border-radius: 12px;
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    input[type="file"] {
+      color: #ffb3d9;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    input[type="file"]::file-selector-button {
+      background: #ff0088;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 12px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: #ff33a1;
+    }
+
+    input[type="file"]::file-selector-button:active {
+      transform: scale(0.98);
+    }
+
+    audio {
+      height: 36px;
+      border-radius: 8px;
+      filter: hue-rotate(285deg) saturate(2.5) invert(0.92);
+    }
+  </style>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+  <div class="visualizer-wrapper">
+    <div class="header-bar">
+      <span>linda's audio visualizer</span>
+      <span class="status-badge">&lt;3</span>
+    </div>
 
-    <script>
-        // javascript goes here later!
-    </script>
+    <canvas id="canvas" width="800" height="360"></canvas>
+
+    <div class="controls">
+      <input type="file" id="file" accept="audio/*">
+      <audio id="audio" controls></audio>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
 </body>
 </html>
